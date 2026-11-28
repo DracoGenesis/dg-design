@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
 /* Base — reset, document defaults, type roles.
    Rule: Cinzel for display/H1/H2 only, never below 24px, never on UI. Inter for everything a user parses. */
 
@@ -16,6 +16,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, svg, video, canvas { display: block; max-width: 100%; }
+[hidden] { display: none !important; } /* components set display:flex/grid; the hidden attribute must still win */
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }

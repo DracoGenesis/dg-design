@@ -15,6 +15,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, svg, video, canvas { display: block; max-width: 100%; }
+[hidden] { display: none !important; } /* components set display:flex/grid; the hidden attribute must still win */
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }

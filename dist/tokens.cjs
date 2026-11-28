@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
 module.exports = {
   "color": {
     "ember": {

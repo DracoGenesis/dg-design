@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
 /* Draco Genesis UI behaviours — optional, dependency-free, progressive enhancement.
    Load it with a deferred script tag. Everything is wired by data attributes,
    so pages work in plain HTML/PHP and in Electron renderers alike. Exposes window.DG. */
