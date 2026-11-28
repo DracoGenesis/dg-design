@@ -20,7 +20,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }
-ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
+:where(ul, ol)[role="list"] { list-style: none; margin: 0; padding: 0; } /* zero specificity so component spacing always wins */
 table { border-collapse: collapse; }
 
 a { color: var(--dg-accent-text); text-decoration: none; transition: color var(--dg-duration-fast) var(--dg-ease-forge); }
