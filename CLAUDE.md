@@ -16,6 +16,7 @@ the website, player tools, DG Forge (Electron). It keeps every project on the sy
 - Primary button is rightmost on desktop; on mobile, actions are full width and stacked with primary on top (`.dg-actions` does this).
 - Spacing (4px scale): label → helper 4 · helper/label → field 8 · field → field 24 · last field → actions 32 · button → button 12. Desktop: 48 margins, 96 between sections. Mobile (<768): 24 margins, 48 between sections. `.dg-container`, `.dg-section`, `.dg-form`, `.dg-field` already encode this.
 - Helper and error text sit between the label and the field (`.dg-field__head`).
+- Dividers: content below a divider line gets 16px (`--dg-divider-gap`) in cards, lists and tables, and 24px+ (`--dg-divider-gap-lg`) under section/panel headers. Text never sits directly on a line. Use `.dg-card__section` for a divided block inside a card.
 - Accent lines are the straight Ember tick (`.dg-tick`, `.dg-card--accent`) — never a rounded accent border.
 - The dragon-scale texture is never raw: only `.dg-tx--scrim | --glow | --sweep | --spotlight | --smolder | --band`. Max ~20% of a layout; never behind body text. Tools and forms sit on plain Obsidian.
 - Tabs switch views of the same content; navigation moves between pages.

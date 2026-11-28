@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.1.0 · generated — edit tokens/ or src/, not dist/ */
 export const tokens = {
   "color": {
     "ember": {
@@ -256,7 +256,9 @@ export const tokens = {
     "prose-max": "72ch",
     "nav-height": "72px",
     "nav-height-sm": "64px",
-    "sidebar": "248px"
+    "sidebar": "248px",
+    "divider-gap": "16px",
+    "divider-gap-lg": "24px"
   },
   "breakpoint": {
     "md": "768px",

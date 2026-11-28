@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.1.0 · generated — edit tokens/ or src/, not dist/ */
 declare const tokens: {
   "color": {
     "ember": {
@@ -256,7 +256,9 @@ declare const tokens: {
     "prose-max": string,
     "nav-height": string,
     "nav-height-sm": string,
-    "sidebar": string
+    "sidebar": string,
+    "divider-gap": string,
+    "divider-gap-lg": string
   },
   "breakpoint": {
     "md": string,

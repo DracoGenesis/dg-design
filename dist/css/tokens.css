@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.1.0 · generated — edit tokens/ or src/, not dist/ */
 
 :root {
   --dg-ember-50: #FFF1EE;
@@ -65,6 +65,8 @@
   --dg-nav-height: 72px;
   --dg-nav-height-sm: 64px;
   --dg-sidebar: 248px;
+  --dg-divider-gap: 16px;
+  --dg-divider-gap-lg: 24px;
   --dg-radius-xs: 4px;
   --dg-radius-chip: 6px;
   --dg-radius-sm: 8px;

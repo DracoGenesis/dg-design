@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.0.1 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.1.0 · generated — edit tokens/ or src/, not dist/ */
 /* Cards — pick by content, never by decoration.
    Surface (static reading) · Accent (set of 3–4 peers, Ember tick) · Tool (whole card is a link)
    Product (Scale Notch, Ember Floor) · Stat (one Mono number) · Stat tile (compact dashboards) · Step (numbered sequence) */
@@ -11,6 +11,12 @@
 .dg-card__title { font: 700 18px/1.3 var(--dg-font-sans); color: var(--dg-text); }
 .dg-card__text { font-size: 14px; line-height: 1.6; color: var(--dg-text-secondary); }
 .dg-card__foot { margin-top: auto; padding-top: var(--dg-space-3); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--dg-space-3); }
+
+/* Card section: a divider line with the content below it.
+   Divider rule (everywhere): content below a line gets --dg-divider-gap (16px) in cards,
+   lists and tables, and --dg-divider-gap-lg (24px) or more under section and panel headers.
+   Never let text sit directly on a line. */
+.dg-card__section { padding-top: var(--dg-divider-gap); border-top: 1px solid var(--dg-border); }
 
 /* Accent card: Surface + Ember tick inside the padding. For peers only. */
 .dg-card--accent::before { content: ""; display: block; width: 24px; height: 2px; background: var(--dg-accent); }
