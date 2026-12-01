@@ -44,7 +44,7 @@ h5, .dg-h5 { font: var(--dg-type-h5-weight) var(--dg-type-h5-size)/var(--dg-type
 
 .dg-eyebrow {
   display: inline-block;
-  font: var(--dg-type-eyebrow-weight) var(--dg-type-eyebrow-size)/1 var(--dg-type-eyebrow-family);
+  font: var(--dg-type-eyebrow-weight) var(--dg-type-eyebrow-size)/1.5 var(--dg-type-eyebrow-family); /* room for two lines on narrow screens */
   letter-spacing: var(--dg-type-eyebrow-tracking);
   text-transform: uppercase;
   color: var(--dg-accent-text);
