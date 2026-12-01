@@ -13,7 +13,7 @@ The visual reference is the Brand Guidelines design file. This package is its im
 | `dist/dg.js` | Optional behaviours: menus, mobile nav, tabs, modals, toasts, stepper, card fans |
 | `dist/tokens.json` · `.mjs` · `.cjs` · `.d.ts` | Tokens for JavaScript / TypeScript |
 | `dist/tailwind-preset.cjs` | Tailwind preset, if a project uses Tailwind |
-| `dist/assets/` | Logos, icons, scale tile, card back |
+| `dist/assets/` | Logos, icons, scale tile, card back. `logo/logo-color-dark.png` (636×81, show at 318×40) is the raster logo for HTML email, where SVG isn't supported |
 | `dist/fonts/` | Cinzel, Inter, JetBrains Mono, Crimson Pro (woff2, OFL) |
 
 ## Use it
