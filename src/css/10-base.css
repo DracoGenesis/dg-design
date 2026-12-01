@@ -24,6 +24,10 @@ table { border-collapse: collapse; }
 
 a { color: var(--dg-accent-text); text-decoration: none; transition: color var(--dg-duration-fast) var(--dg-ease-forge); }
 a:hover { color: var(--dg-accent-text-hover); }
+/* Text links are underlined so they read as links without relying on color. Components (buttons, cards, nav links)
+   carry a class and opt out automatically; menus, breadcrumbs and the footer are navigation, so they stay plain. */
+a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+:where(nav, .dg-nav, .dg-menu, .dg-mobile-menu, .dg-breadcrumb, .dg-footer) a:not([class]) { text-decoration: none; }
 
 :focus-visible { outline: 2px solid var(--dg-focus); outline-offset: 2px; }
 ::selection { background: var(--dg-ember-800); color: var(--dg-obsidian-50); }
