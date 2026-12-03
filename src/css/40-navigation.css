@@ -9,9 +9,12 @@
 .dg-nav__logo { display: flex; flex: none; }
 .dg-nav__logo img { width: 188px; height: 24px; }
 .dg-nav__links { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; list-style: none; }
-.dg-nav__link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; border: 0; background: none; color: var(--dg-text-secondary); font: 500 15px/1 var(--dg-font-sans); cursor: pointer; white-space: nowrap; }
+/* Top links keep their visual spacing, but each one's hit area is 44px tall with 22px either side of the label
+   (padding plus an equal negative margin, so nothing moves). */
+.dg-nav__link { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 22px; margin: -6.5px -22px; border: 0; background: none; color: var(--dg-text-secondary); font: 500 15px/1 var(--dg-font-sans); cursor: pointer; white-space: nowrap; }
 .dg-nav__link:hover { color: var(--dg-text); }
-.dg-nav__link[aria-current="page"], .dg-nav__link[aria-current="true"] { color: var(--dg-text); box-shadow: inset 0 -2px 0 var(--dg-accent); }
+.dg-nav__link[aria-current="page"], .dg-nav__link[aria-current="true"] { color: var(--dg-text); }
+.dg-nav__link[aria-current="page"]::after, .dg-nav__link[aria-current="true"]::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 6.5px; height: 2px; background: var(--dg-accent); }
 .dg-nav__link svg { width: 14px; height: 14px; transition: transform var(--dg-duration-base) var(--dg-ease-forge); }
 .dg-nav__link[aria-expanded="true"] svg { transform: rotate(180deg); }
 .dg-nav__end { display: flex; align-items: center; gap: var(--dg-space-3); margin-left: auto; }
@@ -29,6 +32,8 @@
 .dg-menu-wrap { position: relative; }
 .dg-menu { position: absolute; top: calc(100% + 8px); left: -16px; z-index: var(--dg-z-dropdown); min-width: 240px; margin: 0; padding: 6px; list-style: none; background: var(--dg-surface-overlay); border: 1px solid var(--dg-border-strong); border-radius: var(--dg-radius-md); box-shadow: var(--dg-shadow-e2); }
 .dg-menu[hidden] { display: none; }
+/* Invisible bridge over the gap above a dropdown, so the pointer can travel from the link into the menu. */
+.dg-menu-wrap > .dg-menu::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
 .dg-menu a, .dg-menu button { display: flex; align-items: center; gap: var(--dg-space-3); width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--dg-text-secondary); font: 500 14px/1.3 var(--dg-font-sans); text-align: left; cursor: pointer; }
 .dg-menu a:hover, .dg-menu button:hover, .dg-menu a:focus-visible, .dg-menu button:focus-visible { background: var(--dg-surface-raised); color: var(--dg-text); outline-offset: -2px; }
 .dg-menu__sep { height: 1px; margin: 6px 0; background: var(--dg-border-strong); }

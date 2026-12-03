@@ -17,11 +17,38 @@
   }
   doc.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-dg-toggle]');
-    if (btn) { setOpen(btn, btn.getAttribute('aria-expanded') !== 'true'); }
+    if (btn && !e.dgKeepOpen) { setOpen(btn, btn.getAttribute('aria-expanded') !== 'true'); }
     $$('[data-dg-toggle][data-dg-outside][aria-expanded="true"]').forEach(function (b) {
       if (b === btn) return;
       var t = doc.getElementById(b.getAttribute('aria-controls'));
       if (t && !t.contains(e.target)) setOpen(b, false);
+    });
+  });
+
+  /* ---- Nav dropdowns open on hover where there is a mouse (.dg-menu-wrap > [data-dg-toggle] + .dg-menu).
+     Click, tap and the keyboard still toggle; a click on a menu that hover opened keeps it open. ---- */
+  var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  $$('.dg-menu-wrap').forEach(function (wrap) {
+    var btn = wrap.querySelector(':scope > [data-dg-toggle]');
+    if (!btn) return;
+    var closeTimer, hoverOpened = false;
+    wrap.addEventListener('mouseenter', function () {
+      if (!finePointer.matches) return;
+      clearTimeout(closeTimer);
+      $$('.dg-menu-wrap > [data-dg-toggle][aria-expanded="true"]').forEach(function (b) { if (b !== btn) setOpen(b, false); });
+      if (btn.getAttribute('aria-expanded') !== 'true') { setOpen(btn, true); hoverOpened = true; }
+    });
+    wrap.addEventListener('mouseleave', function () {
+      if (!finePointer.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        var kb = doc.activeElement && wrap.contains(doc.activeElement) && doc.activeElement.matches(':focus-visible');
+        if (!kb) setOpen(btn, false);   // stays open only while someone is using it from the keyboard
+        hoverOpened = false;
+      }, 180);
+    });
+    btn.addEventListener('click', function (e) {
+      if (hoverOpened && btn.getAttribute('aria-expanded') === 'true') { e.dgKeepOpen = true; hoverOpened = false; }
     });
   });
 
