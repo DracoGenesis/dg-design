@@ -38,6 +38,16 @@ a.dg-card--tool, .dg-card--tool { text-decoration: none; transition: border-colo
 /* Product card: Scale Notch + Ember Floor visual */
 .dg-card--product { padding: 0; gap: 0; overflow: hidden; border-radius: 0; background: var(--dg-surface-raised); border-color: var(--dg-border-strong); box-shadow: var(--dg-shadow-e1); clip-path: polygon(0 0, calc(100% - var(--dg-notch-lg)) 0, 100% var(--dg-notch-lg), 100% 100%, 0 100%); text-decoration: none; }
 a.dg-card--product:hover { color: var(--dg-text); }
+/* Notch stroke: a clipped corner cuts the border away, so draw the diagonal back in, the same colour and weight as
+   the border. On by default for product cards; add .dg-notch-stroke to any other notched, bordered box (set
+   --dg-notch-stroke-size to its notch and --dg-notch-stroke-color to its border colour if they differ). */
+.dg-card--product { position: relative; --dg-notch-stroke-size: var(--dg-notch-lg); --dg-notch-stroke-color: var(--dg-border-strong); }
+.dg-notch-stroke { position: relative; }
+.dg-card--product::after, .dg-notch-stroke::after {
+  content: ""; position: absolute; z-index: 2; top: -1px; right: -1px; pointer-events: none;
+  width: var(--dg-notch-stroke-size, var(--dg-notch-lg)); height: var(--dg-notch-stroke-size, var(--dg-notch-lg));
+  background: linear-gradient(to bottom left, transparent calc(50% - 1px), var(--dg-notch-stroke-color, var(--dg-border-strong)) calc(50% - 1px), var(--dg-notch-stroke-color, var(--dg-border-strong)) calc(50% + 1px), transparent calc(50% + 1px));
+}
 .dg-card--product > .dg-card__body { flex: 1; display: flex; flex-direction: column; gap: var(--dg-space-3); padding: var(--dg-space-6); }
 .dg-card--product .dg-card__title { font-size: 20px; }
 .dg-price { font: 600 24px/1 var(--dg-font-mono); font-variant-numeric: tabular-nums; color: var(--dg-text); }
@@ -49,6 +59,9 @@ a.dg-card--product:hover { color: var(--dg-text); }
 /* Card fan — DG card backs/fronts fanned from the bottom of an Ember Floor.
    <div class="dg-ember-floor dg-fan-stage"><div class="dg-fan" data-count="3"><img>…</div></div>; dg.js rotates them. */
 .dg-fan-stage { height: 300px; }
+/* .dg-fan-stage--fit: dg.js measures the fanned cards (rotations included), then scales them down if needed and
+   centres them, leaving the same margin in every stage. Cards start at --dg-card-w; the fit never enlarges. */
+.dg-fan-stage--fit.is-fit .dg-fan, .dg-fan-stage--fit.is-fit .dg-fan[data-count] { --dg-card-w: 320px; left: 0; top: 0; bottom: auto; transform-origin: 0 0; }
 .dg-fan { --dg-card-w: 210px; position: absolute; left: 50%; bottom: -44px; display: flex; align-items: flex-end; transform: translateX(-50%); }
 .dg-fan > img { flex: none; width: var(--dg-card-w); max-width: none; height: calc(var(--dg-card-w) * 88 / 63); border-radius: calc(var(--dg-card-w) * .052); box-shadow: 0 18px 40px rgba(0,0,0,.7); transform-origin: 50% 100%; margin: 0 calc(var(--dg-card-w) * var(--_overlap, -.3)); }
 .dg-fan[data-count="1"] { --dg-card-w: 230px; }

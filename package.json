@@ -1,6 +1,6 @@
 {
   "name": "@dracogenesis/design",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Draco Genesis design system \u2014 tokens, fonts, brand assets and framework-free CSS components for the website, player tools and DG Forge.",
   "license": "UNLICENSED",
   "type": "module",

@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.2.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
 declare const tokens: {
   "color": {
     "ember": {

@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.2.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
 /* Draco Genesis UI behaviours — optional, dependency-free, progressive enhancement.
    Load it with a deferred script tag. Everything is wired by data attributes,
    so pages work in plain HTML/PHP and in Electron renderers alike. Exposes window.DG. */
@@ -162,12 +162,33 @@
     return remove;
   }
 
+  /* ---- Fan fit: .dg-fan-stage--fit centres its fan and scales it to leave even space around it ---- */
+  function fitFan(stage) {
+    var fan = stage.querySelector('.dg-fan'); if (!fan) return;
+    var imgs = $$(':scope > img', fan); if (!imgs.length) return;
+    stage.classList.add('is-fit');
+    fan.style.transform = 'none';
+    var l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    imgs.forEach(function (img) { var x = img.getBoundingClientRect(); l = Math.min(l, x.left); t = Math.min(t, x.top); r = Math.max(r, x.right); b = Math.max(b, x.bottom); });
+    var f = fan.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    var W = stage.clientWidth, H = stage.clientHeight, uw = r - l, uh = b - t;
+    if (!uw || !uh || !W || !H) return;
+    var s = Math.min(W * 0.84 / uw, H * 0.8 / uh, 1);
+    var tx = st.left + stage.clientLeft + (W - uw * s) / 2 - f.left - (l - f.left) * s;
+    var ty = st.top + stage.clientTop + (H - uh * s) / 2 - f.top - (t - f.top) * s;
+    fan.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  var fitObserver = window.ResizeObserver ? new ResizeObserver(function (entries) { entries.forEach(function (e) { fitFan(e.target); }); }) : null;
+  if (!fitObserver) window.addEventListener('resize', function () { $$('.dg-fan-stage--fit').forEach(fitFan); });
+  window.addEventListener('load', function () { $$('.dg-fan-stage--fit').forEach(fitFan); });
+
   function init(root) {
     $$('.dg-range', root).forEach(syncRange);
     $$('.dg-fan', root).forEach(layoutFan);
+    $$('.dg-fan-stage--fit', root).forEach(function (s) { fitFan(s); if (fitObserver) fitObserver.observe(s); });
     $$('[role="tablist"]', root).forEach(function (l) { var s = l.querySelector('[role="tab"][aria-selected="true"]') || l.querySelector('[role="tab"]'); if (s && s.hasAttribute('aria-controls')) selectTab(s); });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { init(); }); else init();
 
-  window.DG = { toast: toast, init: init, openMenu: openMenu, closeMenus: closeMenus, reducedMotion: reduce };
+  window.DG = { toast: toast, init: init, fitFan: fitFan, openMenu: openMenu, closeMenus: closeMenus, reducedMotion: reduce };
 })();
