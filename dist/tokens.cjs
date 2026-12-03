@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.4.0 · generated — edit tokens/ or src/, not dist/ */
 module.exports = {
   "color": {
     "ember": {
@@ -32,7 +32,15 @@ module.exports = {
     "gold": "#E8B04A",
     "verdant": "#46C08A",
     "bloodroot": "#F0566E",
-    "white": "#FFFFFF"
+    "white": "#FFFFFF",
+    "medal": {
+      "gold": "#F4C45A",
+      "gold-deep": "#8A6416",
+      "silver": "#D8DDE4",
+      "silver-deep": "#6D7682",
+      "bronze": "#DD8F5E",
+      "bronze-deep": "#7A4526"
+    }
   },
   "semantic": {
     "dark": {

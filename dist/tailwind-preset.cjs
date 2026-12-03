@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.4.0 · generated — edit tokens/ or src/, not dist/ */
 /** Use: presets: [require('@dracogenesis/design/tailwind')] — load dist/css/tokens.css too, for the dg-* semantic colors. */
 module.exports = {
   "theme": {

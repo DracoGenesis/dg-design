@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.4.0 · generated — edit tokens/ or src/, not dist/ */
 declare const tokens: {
   "color": {
     "ember": {
@@ -32,7 +32,15 @@ declare const tokens: {
     "gold": string,
     "verdant": string,
     "bloodroot": string,
-    "white": string
+    "white": string,
+    "medal": {
+      "gold": string,
+      "gold-deep": string,
+      "silver": string,
+      "silver-deep": string,
+      "bronze": string,
+      "bronze-deep": string
+    }
   },
   "semantic": {
     "dark": {

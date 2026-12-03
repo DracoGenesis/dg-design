@@ -1,4 +1,4 @@
-/*! @dracogenesis/design v1.3.0 · generated — edit tokens/ or src/, not dist/ */
+/*! @dracogenesis/design v1.4.0 · generated — edit tokens/ or src/, not dist/ */
 
 :root {
   --dg-ember-50: #FFF1EE;
@@ -29,6 +29,12 @@
   --dg-verdant: #46C08A;
   --dg-bloodroot: #F0566E;
   --dg-white: #FFFFFF;
+  --dg-medal-gold: #F4C45A;
+  --dg-medal-gold-deep: #8A6416;
+  --dg-medal-silver: #D8DDE4;
+  --dg-medal-silver-deep: #6D7682;
+  --dg-medal-bronze: #DD8F5E;
+  --dg-medal-bronze-deep: #7A4526;
   --dg-ember-gradient: linear-gradient(180deg, #FF6B55, #FF3B1F);
   --dg-font-display: 'Cinzel', Georgia, serif;
   --dg-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
